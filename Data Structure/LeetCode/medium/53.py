@@ -34,3 +34,6 @@ def maxSubArray(nums: list[int]) -> int:
         max_sum = max(max_sum, current_sum)
     
     return max_sum
+
+# Time Complexity: O(n)
+# Space Complexity: O(1)
