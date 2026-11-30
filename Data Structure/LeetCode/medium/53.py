@@ -37,3 +37,28 @@ def maxSubArray(nums: list[int]) -> int:
 
 # Time Complexity: O(n)
 # Space Complexity: O(1)
+
+
+def maxSubArray(nums: list[int]) -> int:
+    def helper(l, r):
+        if l == r:
+            return nums[l]
+        mid = (l + r) // 2
+
+        # Best crossing the midpoint (must include mid and mid+1)
+        left_sum = float('-inf')
+        cur = 0
+        for i in range(mid, l - 1, -1):
+            cur += nums[i]
+            left_sum = max(left_sum, cur)
+
+        right_sum = float('-inf')
+        cur = 0
+        for i in range(mid + 1, r + 1):
+            cur += nums[i]
+            right_sum = max(right_sum, cur)
+
+        cross = left_sum + right_sum
+        return max(helper(l, mid), helper(mid + 1, r), cross)
+
+    return helper(0, len(nums) - 1)
