@@ -62,3 +62,14 @@ def maxSubArray(nums: list[int]) -> int:
         return max(helper(l, mid), helper(mid + 1, r), cross)
 
     return helper(0, len(nums) - 1)
+
+
+def maxSubArray(nums: list[int]) -> int:
+        min_prefix = 0
+        prefix = 0
+        best = float('-inf')
+        for num in nums:
+            prefix += num
+            best = max(best, prefix - min_prefix)
+            min_prefix = min(min_prefix, prefix)
+        return best
